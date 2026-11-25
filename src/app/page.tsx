@@ -1,7 +1,9 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Sparkles, ShieldCheck, Truck } from "lucide-react";
-import { products } from "@/data/products";
+import { useProducts } from "@/context/ProductContext";
 import ProductCard from "@/components/ui/ProductCard";
 
 const skinTypes = [
@@ -12,6 +14,7 @@ const skinTypes = [
 ];
 
 export default function HomePage() {
+  const { products } = useProducts();
   const featuredProducts = products.filter((item) => item.featured);
 
   return (

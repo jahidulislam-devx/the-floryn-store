@@ -1,5 +1,3 @@
-"use client"
-
 import Link from "next/link";
 
 export default function Footer() {
@@ -38,6 +36,11 @@ export default function Footer() {
                             <li>Phnom Penh & Nationwide Delivery</li>
                             <li>ABA Pay / KHQR & Cash on Delivery</li>
                             <li>Telegram & Messenger Support</li>
+                            <li>
+                                <Link href="/admin" className="text-[#3A5A40] font-medium hover:underline">
+                                    Store Owner Dashboard
+                                </Link>
+                            </li>
                         </ul>
                     </div>
                 </div>

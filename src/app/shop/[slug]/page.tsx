@@ -13,13 +13,14 @@ import {
     Sparkles,
     Droplets,
 } from "lucide-react";
-import { products } from "@/data/products";
+import { useProducts } from "@/context/ProductContext";
 import { useCart } from "@/context/CartContext";
 import ProductCard from "@/components/ui/ProductCard";
 
 export default function ProductDetailsPage() {
     const params = useParams<{ slug: string }>();
     const { addToCart } = useCart();
+    const { products } = useProducts();
 
     const product = products.find((item) => item.slug === params?.slug);
 
@@ -118,8 +119,8 @@ export default function ProductDetailsPage() {
                         )}
                         <span
                             className={`ml-2 text-xs font-medium px-2.5 py-0.5 rounded-full ${product.inStock
-                                    ? "bg-[#E6ECE5] text-[#2C3E2D]"
-                                    : "bg-red-100 text-red-700"
+                                ? "bg-[#E6ECE5] text-[#2C3E2D]"
+                                : "bg-red-100 text-red-700"
                                 }`}
                         >
                             {product.inStock ? "In Stock" : "Out of Stock"}
@@ -174,10 +175,10 @@ export default function ProductDetailsPage() {
                             disabled={!product.inStock}
                             onClick={handleAddToCart}
                             className={`flex-1 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-medium transition-colors ${!product.inStock
-                                    ? "bg-gray-300 text-gray-600 cursor-not-allowed"
-                                    : addedFeedback
-                                        ? "bg-[#2C3E2D] text-white"
-                                        : "bg-[#3A5A40] text-white hover:bg-[#2C4631]"
+                                ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+                                : addedFeedback
+                                    ? "bg-[#2C3E2D] text-white"
+                                    : "bg-[#3A5A40] text-white hover:bg-[#2C4631]"
                                 }`}
                         >
                             {addedFeedback ? (

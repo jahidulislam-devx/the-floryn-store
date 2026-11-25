@@ -9,6 +9,7 @@ import { useCart } from "@/context/CartContext";
 const navLinks = [
     { name: "Home", href: "/" },
     { name: "Shop", href: "/shop" },
+    { name: "Skin Advisor", href: "/advisor" },
     { name: "About", href: "/about" },
     { name: "Contact", href: "/contact" },
 ];

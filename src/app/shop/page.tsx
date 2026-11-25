@@ -3,7 +3,7 @@
 import { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, RotateCcw } from "lucide-react";
-import { products } from "@/data/products";
+import { useProducts } from "@/context/ProductContext";
 import { Category, SkinType } from "@/types";
 import ProductCard from "@/components/ui/ProductCard";
 
@@ -28,6 +28,7 @@ const skinTypes: ("All" | SkinType)[] = [
 function ShopContent() {
   const searchParams = useSearchParams();
   const initialSkinType = (searchParams.get("skinType") as SkinType) || "All";
+  const { products } = useProducts();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<"All" | Category>("All");
@@ -162,8 +163,8 @@ function ShopContent() {
                   key={cat}
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors ${active
-                      ? "bg-[#3A5A40] text-white"
-                      : "bg-[#F3EFEA] text-[#374151] hover:bg-[#E7E1D8]"
+                    ? "bg-[#3A5A40] text-white"
+                    : "bg-[#F3EFEA] text-[#374151] hover:bg-[#E7E1D8]"
                     }`}
                 >
                   {cat}
