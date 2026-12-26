@@ -35,6 +35,12 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 
-## 🌐 Live Demo
+# 🌸 The Floryn Store
 
-🚀 **Live Website:** [The Floryn Store](https://the-floryn-store.vercel.app/)
+A modern skincare e-commerce platform built with Next.js.
+
+<p align="center">
+  <a href="https://the-floryn-store.vercel.app/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Visit%20Website-2ea44f?style=for-the-badge" alt="Live Demo" />
+  </a>
+</p>
